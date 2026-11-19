@@ -14,6 +14,7 @@ name the exact line to fix.
 | [`conversion-architect`](skills/conversion-architect/SKILL.md) | Landing page assembly, CTA hierarchy, motion, accessibility, deploy | `audit_page.py` — section contract, one `h1`, CTA rules, a11y, metadata |
 | [`json-exporter`](skills/json-exporter/SKILL.md) | Page spec + copy → deployable bundle | `export.py --validate-only` — spec shape, field counts, lengths |
 | [`smart-memory`](skills/smart-memory/SKILL.md) | Recalls what past agent sessions already did before each prompt; logs decisions, attempts and fixes as typed events | `events.py validate` — event schema, no fix without a root cause, stop after three failed attempts |
+| [`creative-analyst`](skills/creative-analyst/SKILL.md) | Turns client discovery material (questionnaire, call transcript, RFP, brief) into a Creative Analysis Document: evidence ledger, real problem, insight, idea territories and a creative hypothesis. Owns the thinking only; final copy goes to `copywriter-superhero`, page structure to `conversion-architect` | `evals/pressure-scenarios.md` — five pressure scenarios, each must pass 3 out of 3 runs |
 
 The gates are why this works. On the same brief, generic model output scores **0/100** and
 copy written through the skill scores **100/100** — and a brand's own published copy passes
@@ -208,10 +209,23 @@ neue-skills/
     │   │   ├── audit_page.py
     │   │   └── deploy_to_vercel.sh
     │   └── examples/reference-page.html
-    └── json-exporter/
+    ├── json-exporter/
+    │   ├── SKILL.md
+    │   ├── scripts/export.py
+    │   └── examples/neue-waitlist.json
+    └── creative-analyst/
         ├── SKILL.md
-        ├── scripts/export.py
-        └── examples/neue-waitlist.json
+        ├── references/
+        │   ├── evidence-ledger.md        # F / C / I / A / ? tags, contradictions, assumption map
+        │   ├── time-axis.md              # past / present / future, positioning, switching forces
+        │   ├── translation-and-insight.md  # ask → need → problem → insight
+        │   ├── impossible-solution.md    # provocation, movement, what would have to be true
+        │   ├── idea-territories.md       # territory cards, direction principles, usefulness gate
+        │   └── document-template.md      # fixed section order of the Creative Analysis Document
+        ├── examples/
+        │   ├── orbit-worked-example.md
+        │   └── good-vs-bad.md
+        └── evals/pressure-scenarios.md   # S1–S5, run with and without the skill
 ```
 
 ---

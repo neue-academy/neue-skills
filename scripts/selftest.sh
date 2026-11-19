@@ -252,7 +252,7 @@ while IFS= read -r script; do
   fi
 done < <(find scripts skills -name '*.sh' -type f | sort)
 
-for skill in "$CW" "$CA" "$JE" "$SM"; do
+for skill in "$CW" "$CA" "$JE" "$SM" "skills/creative-analyst"; do
   lines=$(grep -c '' "$skill/SKILL.md")
   if [[ "$lines" -le 500 ]]; then
     ok "$(basename "$skill")/SKILL.md is $lines lines (budget 500)"
