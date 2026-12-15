@@ -36,6 +36,16 @@ def main():
         got = json.loads(out)["verdict"]
         check("gate", got == c["expect"], "%r → %s, expected %s" % (c["prompt"], got, c["expect"]))
 
+    sys.path.insert(0, os.path.dirname(RECALL))
+    import recall as rc
+    check("a drive-less path keeps its identity", rc.slug("/work/relay") == "work-relay",
+          rc.slug("/work/relay"))
+    if os.name == "nt":
+        forms = ["D:\\Neue", "d:\\Neue", "D:/Neue", "/d/Neue", "D:\\Neue\\"]
+        got = {f: rc.slug(f) for f in forms}
+        check("every Windows spelling of a folder gives one slug",
+              set(got.values()) == {"D-Neue"}, got)
+
     with tempfile.TemporaryDirectory() as tmp:
         index = os.path.join(tmp, "index.db")
 
