@@ -83,8 +83,29 @@ def die(msg):
     sys.exit(2)
 
 
+def norm_path(path):
+    """One spelling per folder, so a cwd from a hook, a shell and a transcript all match.
+
+    On Windows os.path.abspath alone breaks that: it prepends the current drive to a
+    Git Bash path (/d/Neue -> C:\\d\\Neue) and to a drive-less one (/work/relay ->
+    C:\\work\\relay), and it keeps the drive letter's case (d:\\ vs D:\\).
+    """
+    p = str(path).strip()
+    if os.name != "nt":
+        return os.path.abspath(p)
+    m = re.match(r"^/([A-Za-z])(?=/|$)(.*)$", p)          # Git Bash / MSYS: /d/Neue
+    if m:
+        p = m.group(1) + ":" + (m.group(2) or "/")
+    if re.match(r"^[/\\](?![/\\])", p):                   # drive-less: keep as written
+        return p.rstrip("/\\") or p
+    p = os.path.abspath(p)
+    if re.match(r"^[A-Za-z]:", p):
+        p = p[0].upper() + p[1:]
+    return p
+
+
 def slug(path):
-    return re.sub(r"[^A-Za-z0-9]+", "-", os.path.abspath(path)).strip("-")
+    return re.sub(r"[^A-Za-z0-9]+", "-", norm_path(path)).strip("-")
 
 
 def short_project(project_slug, home_slug):
